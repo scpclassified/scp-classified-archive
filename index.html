@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCP — Maxfiy arxiv</title>
+<style>
+:root{--bg:#080a0d;--panel:#11161c;--line:#29323b;--red:#c62828;--muted:#9aa5af;--white:#edf1f4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#202830 0,#080a0d 48%);color:var(--white);font:15px Arial,sans-serif;min-height:100vh}
+header{border-bottom:1px solid var(--line);padding:17px 5vw;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-weight:900;letter-spacing:3px;font-size:20px}.logo span{color:#e04444}.tag{font-size:11px;color:#ff7777;border:1px solid #743333;padding:6px 9px;letter-spacing:2px}
+main{width:min(920px,92%);margin:55px auto}.eyebrow{color:#e05a5a;letter-spacing:3px;font-size:11px;font-weight:bold}
+h1{font-size:clamp(30px,6vw,54px);margin:12px 0}.sub{color:var(--muted);line-height:1.6;max-width:620px}
+.panel{background:rgba(17,22,28,.94);border:1px solid var(--line);padding:26px;border-radius:8px;margin-top:30px;box-shadow:0 18px 60px #0008}
+label{display:block;color:#b7c0c8;font-size:12px;margin:0 0 9px;letter-spacing:1px}
+input{width:100%;background:#080c10;border:1px solid #39444e;color:white;padding:14px;border-radius:4px;font-size:16px;outline:none}
+input:focus{border-color:#d34a4a}button{background:#a92323;color:white;border:0;padding:14px 20px;font-weight:bold;letter-spacing:1px;border-radius:4px;cursor:pointer;margin-top:14px;width:100%}
+button:hover{background:#c83232}.notice{color:#9ba6b0;font-size:12px;line-height:1.5;margin-top:15px}.error{color:#ff7777;margin-top:12px;min-height:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}.tile{background:#0b1015;border:1px solid var(--line);padding:18px;border-radius:5px}.tile b{display:block;margin-bottom:9px}.tile p{color:var(--muted);font-size:13px;line-height:1.5}
+.hidden{display:none}.redact{background:#222;color:#222;padding:0 5px}.status{color:#7cc69a;font-size:11px;letter-spacing:2px}footer{color:#64707a;text-align:center;padding:30px;font-size:11px}
+</style>
+</head>
+<body>
+<header><div class="logo">SCP <span>FOUNDATION</span></div><div class="tag">MAXFIY ARXIV</div></header>
+<main>
+<section id="login">
+<div class="eyebrow">XAVFSIZLIK TIZIMI / 01</div>
+<h1>Kirish cheklangan.</h1>
+<p class="sub">Ushbu portal faqat ruxsat berilgan agentlar uchun. Davom etish uchun administrator bergan shaxsiy kirish kodini kiriting.</p>
+<div class="panel">
+<label for="code">SHAXSIY KIRISH KODI</label>
+<input id="code" type="password" placeholder="Kodni kiriting" autocomplete="off">
+<button onclick="demoLogin()">TIZIMGA KIRISH</button>
+<div class="error" id="error"></div>
+<p class="notice">DIQQAT: Ruxsatsiz kirishga urinish qayd etilishi mumkin. Bu hozircha dizayn namunasidir; haqiqiy himoya server tomonda sozlanishi kerak.</p>
+</div>
+</section>
+<section id="portal" class="hidden">
+<div class="status">● RUXSAT BERILDI — DEMO REJIM</div><h1>Xush kelibsiz, agent.</h1>
+<p class="sub">SCP maxfiy arxiviga xush kelibsiz. Quyidagi bo‘limlar namuna sifatida ochilgan.</p>
+<div class="grid">
+<div class="tile"><b>01 / SCP BAZASI</b><p>Obyektlar haqidagi maxfiy tavsiflar va xavf tasniflari.</p></div>
+<div class="tile"><b>02 / TOPSHIRIQLAR</b><p>Agentlar uchun bosqichma-bosqich missiyalar.</p></div>
+<div class="tile"><b>03 / DALILLAR</b><p>Topilgan hujjatlar, belgilar va tekshiruv materiallari.</p></div>
+<div class="tile"><b>04 / AGENT PROFILI</b><p>Taxallus, bo‘lim va ruxsat darajasi.</p></div>
+</div><button onclick="logout()">SEANSNI YOPISH</button>
+</section>
+</main>
+<footer>SECURE CONTAIN · PROTECT · ARCHIVE &nbsp; | &nbsp; SCP — MAXFIY O‘YIN PORTALI</footer>
+<script>
+/* Faqat ko‘rinish namoyishi. Haqiqiy individual kod tekshiruvi serverda bajarilishi shart. */
+function demoLogin(){document.getElementById('error').textContent='Demo ko‘rinishini ko‘rish uchun SCP-DEMO kodini kiriting.';if(document.getElementById('code').value.trim()==='SCP-DEMO'){document.getElementById('login').classList.add('hidden');document.getElementById('portal').classList.remove('hidden');}}
+function logout(){document.getElementById('portal').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('code').value='';document.getElementById('error').textContent='';}
+</script>
+</body></html>
