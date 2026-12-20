@@ -1,54 +1,123 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SCP — Maxfiy arxiv</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCP FOUNDATION — MAXFIY ARXIV</title>
 <style>
-:root{--bg:#080a0d;--panel:#11161c;--line:#29323b;--red:#c62828;--muted:#9aa5af;--white:#edf1f4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#202830 0,#080a0d 48%);color:var(--white);font:15px Arial,sans-serif;min-height:100vh}
-header{border-bottom:1px solid var(--line);padding:17px 5vw;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-weight:900;letter-spacing:3px;font-size:20px}.logo span{color:#e04444}.tag{font-size:11px;color:#ff7777;border:1px solid #743333;padding:6px 9px;letter-spacing:2px}
-main{width:min(920px,92%);margin:55px auto}.eyebrow{color:#e05a5a;letter-spacing:3px;font-size:11px;font-weight:bold}
-h1{font-size:clamp(30px,6vw,54px);margin:12px 0}.sub{color:var(--muted);line-height:1.6;max-width:620px}
-.panel{background:rgba(17,22,28,.94);border:1px solid var(--line);padding:26px;border-radius:8px;margin-top:30px;box-shadow:0 18px 60px #0008}
-label{display:block;color:#b7c0c8;font-size:12px;margin:0 0 9px;letter-spacing:1px}
-input{width:100%;background:#080c10;border:1px solid #39444e;color:white;padding:14px;border-radius:4px;font-size:16px;outline:none}
-input:focus{border-color:#d34a4a}button{background:#a92323;color:white;border:0;padding:14px 20px;font-weight:bold;letter-spacing:1px;border-radius:4px;cursor:pointer;margin-top:14px;width:100%}
-button:hover{background:#c83232}.notice{color:#9ba6b0;font-size:12px;line-height:1.5;margin-top:15px}.error{color:#ff7777;margin-top:12px;min-height:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}.tile{background:#0b1015;border:1px solid var(--line);padding:18px;border-radius:5px}.tile b{display:block;margin-bottom:9px}.tile p{color:var(--muted);font-size:13px;line-height:1.5}
-.hidden{display:none}.redact{background:#222;color:#222;padding:0 5px}.status{color:#7cc69a;font-size:11px;letter-spacing:2px}footer{color:#64707a;text-align:center;padding:30px;font-size:11px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#252525,#090909 65%);color:#eee;font-family:Arial,sans-serif}
+header{background:#111;border-bottom:3px solid #a71919;padding:20px;text-align:center}
+.logo{font-size:30px;font-weight:bold;letter-spacing:5px}
+.logo span{color:#d22}
+.tag{color:#aaa;font-size:11px;letter-spacing:4px;margin-top:8px}
+main{max-width:850px;margin:35px auto;padding:18px}
+.panel{background:#151515;border:1px solid #444;padding:25px;margin-bottom:20px}
+h2{color:#d22;border-bottom:1px solid #555;padding-bottom:12px}
+input,textarea{width:100%;padding:13px;background:#080808;border:1px solid #666;color:white;margin:10px 0}
+button{background:#a71919;color:white;border:0;padding:13px 18px;margin:5px;cursor:pointer;font-weight:bold}
+button:hover{background:#d22}
+.hidden{display:none}
+.tile{display:inline-block;background:#202020;border:1px solid #555;padding:20px;margin:7px;min-width:145px;cursor:pointer}
+.tile:hover{border-color:#d22}
+.entry{border-left:3px solid #a71919;background:#202020;padding:14px;margin:12px 0}
+small{color:#999}
+footer{text-align:center;color:#777;padding:30px}
 </style>
 </head>
 <body>
-<header><div class="logo">SCP <span>FOUNDATION</span></div><div class="tag">MAXFIY ARXIV</div></header>
+<header>
+<div class="logo">SCP <span>FOUNDATION</span></div>
+<div class="tag">SECURE • CONTAIN • PROTECT</div>
+</header>
 <main>
-<section id="login">
-<div class="eyebrow">XAVFSIZLIK TIZIMI / 01</div>
-<h1>Kirish cheklangan.</h1>
-<p class="sub">Ushbu portal faqat ruxsat berilgan agentlar uchun. Davom etish uchun administrator bergan shaxsiy kirish kodini kiriting.</p>
-<div class="panel">
-<label for="code">SHAXSIY KIRISH KODI</label>
-<input id="code" type="password" placeholder="Kodni kiriting" autocomplete="off">
-<button onclick="demoLogin()">TIZIMGA KIRISH</button>
-<div class="error" id="error"></div>
-<p class="notice">DIQQAT: Ruxsatsiz kirishga urinish qayd etilishi mumkin. Bu hozircha dizayn namunasidir; haqiqiy himoya server tomonda sozlanishi kerak.</p>
-</div>
+<section id="login" class="panel">
+<h2>KIRISH CHEKLANGAN</h2>
+<p>Maxfiy arxivga kirish uchun shaxsiy kodni kiriting.</p>
+<input id="access" placeholder="Kirish kodi">
+<button onclick="login()">TIZIMGA KIRISH</button>
+<p id="error" style="color:#e44"></p>
+<small>Demo kirish kodi: SCP-DEMO</small>
 </section>
+
 <section id="portal" class="hidden">
-<div class="status">● RUXSAT BERILDI — DEMO REJIM</div><h1>Xush kelibsiz, agent.</h1>
-<p class="sub">SCP maxfiy arxiviga xush kelibsiz. Quyidagi bo‘limlar namuna sifatida ochilgan.</p>
-<div class="grid">
-<div class="tile"><b>01 / SCP BAZASI</b><p>Obyektlar haqidagi maxfiy tavsiflar va xavf tasniflari.</p></div>
-<div class="tile"><b>02 / TOPSHIRIQLAR</b><p>Agentlar uchun bosqichma-bosqich missiyalar.</p></div>
-<div class="tile"><b>03 / DALILLAR</b><p>Topilgan hujjatlar, belgilar va tekshiruv materiallari.</p></div>
-<div class="tile"><b>04 / AGENT PROFILI</b><p>Taxallus, bo‘lim va ruxsat darajasi.</p></div>
-</div><button onclick="logout()">SEANSNI YOPISH</button>
+<div class="panel">
+<h2>MAXFIY ARXIVGA XUSH KELIBSIZ</h2>
+<p>Agent, tizimga muvaffaqiyatli kirdingiz.</p>
+<div class="tile" onclick="show('database')">SCP BAZASI</div>
+<div class="tile" onclick="show('missions')">TOPSHIRIQLAR</div>
+<div class="tile" onclick="show('evidence')">DALILLAR</div>
+<div class="tile" onclick="show('profile')">AGENT PROFILI</div>
+<div class="tile" onclick="show('admin')">ADMIN PANEL</div>
+</div>
+<section id="database" class="panel hidden">
+<h2>SCP MA'LUMOTLAR BAZASI</h2>
+<div class="entry"><b>SCP-173</b><p>Obyekt: Haykal. Xavf darajasi: Euclid.</p></div>
+<div class="entry"><b>SCP-096</b><p>Obyekt: Uyatchan odam. Xavf darajasi: Euclid.</p></div>
+<div class="entry"><b>SCP-049</b><p>Obyekt: Vabo shifokori. Xavf darajasi: Euclid.</p></div>
+<button onclick="back()">ORTGA</button>
+</section>
+<section id="missions" class="panel hidden">
+<h2>MAXFIY TOPSHIRIQLAR</h2>
+<div class="entry"><b>TOPSHIRIQ 001</b><p>Hududni tekshiring va noma'lum belgini toping.</p></div>
+<div class="entry"><b>TOPSHIRIQ 002</b><p>Maxfiy xabarni topib, undagi kodni aniqlang.</p></div>
+<button onclick="back()">ORTGA</button>
+</section>
+<section id="evidence" class="panel hidden">
+<h2>DALILLAR ARXIVI</h2>
+<div class="entry">DALIL №001 — Noma'lum belgi</div>
+<div class="entry">DALIL №002 — Maxfiy hujjat</div>
+<button onclick="back()">ORTGA</button>
+</section>
+<section id="profile" class="panel hidden">
+<h2>AGENT PROFILI</h2>
+<p>Agent: DEMO AGENT</p>
+<p>Daraja: D-CLASS</p>
+<p>Holat: Faol</p>
+<button onclick="back()">ORTGA</button>
+</section>
+<section id="admin" class="panel hidden">
+<h2>ADMIN PANEL</h2>
+<p>Yangi topshiriq matni:</p>
+<textarea id="missionText" placeholder="Topshiriqni kiriting..."></textarea>
+<button onclick="addMission()">TOPSHIRIQ QO‘SHISH</button>
+<p id="adminResult"></p>
+<button onclick="back()">ORTGA</button>
+</section>
+<button onclick="logout()">TIZIMDAN CHIQISH</button>
 </section>
 </main>
-<footer>SECURE CONTAIN · PROTECT · ARCHIVE &nbsp; | &nbsp; SCP — MAXFIY O‘YIN PORTALI</footer>
+<footer>SCP FOUNDATION • MAXFIY ARXIV • UNAUTHORIZED ACCESS PROHIBITED</footer>
 <script>
-/* Faqat ko‘rinish namoyishi. Haqiqiy individual kod tekshiruvi serverda bajarilishi shart. */
-function demoLogin(){document.getElementById('error').textContent='Demo ko‘rinishini ko‘rish uchun SCP-DEMO kodini kiriting.';if(document.getElementById('code').value.trim()==='SCP-DEMO'){document.getElementById('login').classList.add('hidden');document.getElementById('portal').classList.remove('hidden');}}
-function logout(){document.getElementById('portal').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('code').value='';document.getElementById('error').textContent='';}
+function login(){
+if(document.getElementById('access').value.trim()==='SCP-DEMO'){
+document.getElementById('login').classList.add('hidden');
+document.getElementById('portal').classList.remove('hidden');
+}else{
+document.getElementById('error').textContent='XATO! KIRISH KODI NOTO‘G‘RI.';
+}}
+function show(id){
+['database','missions','evidence','profile','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function back(){
+['database','missions','evidence','profile','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+}
+function logout(){
+document.getElementById('portal').classList.add('hidden');
+document.getElementById('login').classList.remove('hidden');
+document.getElementById('access').value='';
+}
+function addMission(){
+let v=document.getElementById('missionText').value.trim();
+if(!v)return;
+let d=document.createElement('div');
+d.className='entry';
+d.textContent=v;
+document.getElementById('missions').appendChild(d);
+document.getElementById('adminResult').textContent='Topshiriq qo‘shildi!';
+document.getElementById('missionText').value='';
+}
 </script>
-</body></html>
+</body>
+</html>
